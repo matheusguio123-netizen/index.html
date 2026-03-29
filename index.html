@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viagem Caraíva - Juliana</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: #f2f2f2;
+}
+
+header {
+  background: linear-gradient(120deg, #ff914d, #ff5e62);
+  color: white;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+h1 { margin: 0; }
+
+section {
+  background: white;
+  margin: 10px;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+h2 { color: #ff5e62; }
+
+iframe {
+  width: 100%;
+  height: 250px;
+  border-radius: 12px;
+  border: none;
+}
+
+.card {
+  margin-top: 10px;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 10px;
+}
+
+img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.timeline {
+  border-left: 3px solid #ff914d;
+  padding-left: 10px;
+}
+
+button {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #ff5e62;
+  color: white;
+  cursor: pointer;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  color: #777;
+}
+
+@media (min-width: 768px) {
+  section { max-width: 700px; margin: 20px auto; }
+  .gallery { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌴 Caraíva 2026</h1>
+  <p>Juliana 💖 Matheus</p>
+</header>
+
+<section>
+<h2>⏳ Contagem regressiva</h2>
+<p id="contador"></p>
+</section>
+
+<section>
+<h2>🚗 Rota da viagem</h2>
+<iframe src="https://www.google.com/maps?q=Linhares+ES+para+Caraiva+BA&output=embed"></iframe>
+<button onclick="abrirMapa('Linhares ES para Caraiva BA')">Abrir no Google Maps</button>
+</section>
+
+<section>
+<h2>📅 Roteiro</h2>
+<div class="timeline">
+
+<div class="card">
+<h3>Praia do Satú</h3>
+<img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/33/7c/6a/satu-beach.jpg">
+<button onclick="abrirMapa('Praia do Satu Caraiva')">Ver localização</button>
+</div>
+
+<div class="card">
+<h3>Boteco do Pará</h3>
+<img src="https://media-cdn.tripadvisor.com/media/photo-s/1a/62/54/3d/boteco-do-para.jpg">
+<button onclick="abrirMapa('Boteco do Para Caraiva')">Ver localização</button>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>🗺️ Mapa interativo (todos os lugares)</h2>
+
+<div class="card">
+<p>Toque para abrir no mapa:</p>
+
+<button onclick="abrirMapa('Praia do Satu Caraiva')">📍 Praia do Satú</button>
+<button onclick="abrirMapa('Boteco do Para Caraiva')">📍 Boteco do Pará</button>
+<button onclick="abrirMapa('Pousada Nativa Caraiva')">📍 Pousada Nativa</button>
+<button onclick="abrirMapa('Beco da Lua Caraiva')">📍 Beco da Lua</button>
+<button onclick="abrirMapa('Manga Rosa Caraiva')">📍 Manga Rosa</button>
+<button onclick="abrirMapa('Koa Caraiva')">📍 Koa</button>
+<button onclick="abrirMapa('Ambar Sushi Caraiva')">📍 Âmbar Sushi</button>
+<button onclick="abrirMapa('Comuna Caraiva')">📍 Comune</button>
+<button onclick="abrirMapa('Recanto do Tata Caraiva')">📍 Recanto do Tata</button>
+<button onclick="abrirMapa('Beach Club da Barra Caraiva')">📍 Beach Club da Barra</button>
+<button onclick="abrirMapa('Tapiocaria da Paty Caraiva')">📍 Tapiocaria da Paty</button>
+<button onclick="abrirMapa('Mana Mana Cafe Caraiva')">📍 Mana Mana Café</button>
+<button onclick="abrirMapa('Papadaria Caraiva')">📍 Papádaria</button>
+<button onclick="abrirMapa('Cafe da Praia Caraiva')">📍 Café da Praia</button>
+
+</div>
+
+</section>
+
+<section>
+<h2>📸 Galeria</h2>
+<div class="gallery">
+<img src="https://www.caraiva.com/wp-content/uploads/2019/03/rio-caraiva.jpg">
+<img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/33/7c/6a/satu-beach.jpg">
+<img src="https://www.pousadanativacaraiva.com.br/images/galeria/1.jpg">
+<img src="https://media-cdn.tripadvisor.com/media/photo-s/1a/62/54/3d/boteco-do-para.jpg">
+</div>
+</section>
+
+<section>
+<h2>💖 Mensagem</h2>
+<p>Essa viagem é só o começo de muitos momentos incríveis juntos. Te amo ❤️</p>
+</section>
+
+<footer>
+<p id="contadorFooter"></p>
+</footer>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function abrirMapa(local) {
+  window.open(`https://www.google.com/maps/search/${local}`, '_blank');
+}
+
+const dataViagem = new Date("2026-04-08 06:00:00");
+
+function atualizarContagem() {
+  const agora = new Date();
+  const diff = dataViagem - agora;
+
+  if (diff <= 0) {
+    document.getElementById("contador").innerHTML = "🎉 Chegou o dia!";
+    document.getElementById("contadorFooter").innerHTML = "Boa viagem!";
+    return;
+  }
+
+  const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutos = Math.floor((diff / (1000 * 60)) % 60);
+
+  const texto = `Faltam ${dias} dias, ${horas}h e ${minutos}min ❤️`;
+
+  document.getElementById("contador").innerHTML = texto;
+  document.getElementById("contadorFooter").innerHTML = texto;
+}
+
+setInterval(atualizarContagem, 1000);
+</script>
+
+</body>
+</html>
